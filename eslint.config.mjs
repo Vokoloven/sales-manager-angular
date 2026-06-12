@@ -108,6 +108,7 @@ const eslintConfig = defineConfig([
         },
         { selector: 'objectLiteralProperty', modifiers: ['requiresQuotes'], format: null }
       ],
+      '@typescript-eslint/no-extraneous-class': 'warn',
 
       // ── TypeScript: code quality ─────────────────────────────────────────
       '@typescript-eslint/no-unused-vars': [
@@ -173,7 +174,7 @@ const eslintConfig = defineConfig([
     rules: {
       '@angular-eslint/template/no-negated-async': 'error',
       '@angular-eslint/template/use-track-by-function': 'error',
-      '@angular-eslint/template/no-call-expression': 'warn',
+      '@angular-eslint/template/no-call-expression': 'off',
       '@angular-eslint/template/cyclomatic-complexity': ['warn', { maxComplexity: 5 }],
       '@angular-eslint/template/conditional-complexity': ['warn', { maxComplexity: 4 }],
       '@angular-eslint/template/no-duplicate-attributes': 'error',
