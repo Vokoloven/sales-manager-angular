@@ -38,7 +38,7 @@ const eslintConfig = defineConfig([
       ],
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'app', style: 'kebab-case' }
+        { type: ['element', 'attribute'], prefix: 'app', style: 'kebab-case' }
       ],
 
       // ── Angular: architecture best-practices ────────────────────────────

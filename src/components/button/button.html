@@ -1,13 +1,8 @@
 @let t = text();
-@let type = buttonType();
-@let size = buttonSize();
-
-<button class="btn" [ngClass]="[type, size]">
-  <span class="iconWrap"> <ng-content select="[slot=iconLeft]" /> </span>
-  @if (t) {
-    <span class="text">{{ t }}</span>
-  } @else {
-    <ng-content />
-  }
-  <span class="iconWrap"> <ng-content select="[slot=iconRight]" /> </span>
-</button>
+<span class="iconWrap"> <ng-content select="[slot=iconLeft]" /> </span>
+@if (t) {
+  <span class="text">{{ t }}</span>
+} @else {
+  <ng-content />
+}
+<span class="iconWrap"> <ng-content select="[slot=iconRight]" /> </span>
