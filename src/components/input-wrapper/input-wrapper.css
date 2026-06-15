@@ -23,7 +23,7 @@
     width: 100%;
     position: relative;
 
-    .input {
+    ::ng-deep input {
       display: block;
       height: 48px;
       width: 100%;
@@ -36,52 +36,39 @@
       transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
-
-      &::placeholder {
-        color: var(--text-placeholder);
-        opacity: 1;
-      }
-
-      &:focus {
-        outline: none;
-        border-color: var(--border-focus);
-        box-shadow: 0 0 0 3px var(--accent-soft);
-      }
-
-      &.errorInput {
-        border-color: var(--error);
-
-        &:focus {
-          border-color: var(--error);
-          box-shadow: 0 0 0 3px var(--error-soft);
-        }
-      }
-
-      &:disabled {
-        background: var(--surface-disabled);
-        border-color: var(--border-disabled);
-        color: var(--text-disabled);
-        cursor: not-allowed;
-
-        &::placeholder {
-          color: var(--text-disabled);
-        }
-      }
     }
 
-    .postfix {
-      width: 24px;
-      height: 24px;
+    ::ng-deep input::placeholder {
+      color: var(--text-placeholder);
+      opacity: 1;
+    }
+
+    ::ng-deep input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    ::ng-deep input:disabled {
+      background: var(--surface-disabled);
+      border-color: var(--border-disabled);
+      color: var(--text-disabled);
+      cursor: not-allowed;
+    }
+
+    ::ng-deep input:disabled::placeholder {
+      color: var(--text-disabled);
+    }
+
+    ::ng-deep button[app-button] {
       position: absolute;
       right: 8px;
       top: 50%;
       transform: translateY(-50%);
     }
 
-    &:has(.postfix) {
-      .input {
-        padding: 6px 32px 6px 8px;
-      }
+    ::ng-deep input:has(~ button[app-button]) {
+      padding-right: 40px;
     }
   }
 

@@ -1,0 +1,12 @@
+<div class="inputWrap">
+  @if (label()) {
+    <label [htmlFor]="id()" [class]="{ label: true, labelDisabled: disabled() }">{{
+      label()
+    }}</label>
+  }
+
+  <div class="inputWrapper">
+    <ng-content select="input" />
+    <ng-content select="button[app-button]" />
+  </div>
+</div>
